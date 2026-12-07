@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HomeTED · Календар 2027 – Ние създаваме домове</title>
+<meta name="description" content="Интерактивен календар 2027 на HomeTED – агенция за недвижими имоти. Месеци, които се отварят като врати, брокерите на екипа и безплатно сваляне в PDF и JPG.">
+<meta name="theme-color" content="#09121f">
+<link rel="canonical" href="https://deyan80.github.io/hometed-calendar-2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HomeTED">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="Календар 2027 · HomeTED – Ние създаваме домове">
+<meta property="og:description" content="Календарът на новата година от HomeTED – 12 месеца, 12 дома, целият екип. Отворете го, свалете го в PDF или JPG и го споделете.">
+<meta property="og:url" content="https://deyan80.github.io/hometed-calendar-2027/">
+<meta property="og:image" content="https://home-ted.com/uploads/project_images/img_68c17028c8d521.58161179.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Календар 2027 · HomeTED">
+<meta name="twitter:description" content="Ние не продаваме имоти. Ние създаваме домове!">
+<meta name="twitter:image" content="https://home-ted.com/uploads/project_images/img_68c17028c8d521.58161179.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309121f'/%3E%3Cpath d='M12 32 32 14l20 18h-6v18H18V32z' fill='none' stroke='%23c9a15b' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#09121f;--navy2:#0f1d31;--gold:#c9a15b;--gold2:#f2dca3;--ivory:#f6f1e7;--mut:#9fb0c6;--line:rgba(201,161,91,.3);--serif:'Cormorant Garamond',Georgia,serif;--sans:Montserrat,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--navy);color:var(--ivory);font:400 15px/1.5 var(--sans);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:minmax(0,1fr) auto;height:100dvh;min-height:660px}
+#photo{position:relative;overflow:hidden;background:var(--navy2);grid-row:1}
+#cal{grid-row:1;display:flex;flex-direction:column;padding:18px 28px 14px;min-height:0;background:radial-gradient(120% 80% at 100% 0,#14284a 0,var(--navy) 60%)}
+nav#months{grid-column:1/3;display:flex;align-items:center;gap:8px;padding:10px 20px;border-top:1px solid var(--line);background:#070e18}
+
+/* photo panel */
+.layer{position:absolute;inset:0;background-size:cover;background-position:center}
+#base{animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,1%)}}
+.door{position:absolute;inset:0;z-index:3;display:none;background-size:cover;background-position:center;transition:transform 1.15s cubic-bezier(.72,0,.18,1);will-change:transform}
+.door.show{display:block}
+.door.l{clip-path:inset(0 50% 0 0);transform-origin:0 50%}
+.door.r{clip-path:inset(0 0 0 50%);transform-origin:100% 50%}
+.door.open.l{transform:perspective(1500px) translateX(-50%) rotateY(62deg)}
+.door.open.r{transform:perspective(1500px) translateX(50%) rotateY(-62deg)}
+.seam{position:absolute;z-index:4;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:linear-gradient(transparent,var(--gold2),transparent);opacity:0;pointer-events:none}
+.seam.on{animation:seam 1.15s ease}
+@keyframes seam{0%,100%{opacity:0}35%{opacity:.9;box-shadow:0 0 40px 14px rgba(242,220,163,.5)}}
+.shade{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(9,18,31,.5),rgba(9,18,31,0) 28%,rgba(9,18,31,0) 40%,rgba(9,18,31,.92))}
+.mhead{position:absolute;z-index:6;left:34px;right:34px;bottom:34px}
+.mnum{font:600 14px var(--sans);letter-spacing:.3em;color:var(--gold2)}
+#mname{font:600 clamp(54px,8.2vw,150px)/.95 var(--serif);text-shadow:0 4px 40px rgba(0,0,0,.5);white-space:nowrap;margin:6px 0 4px}
+#mtag{font:italic 500 clamp(20px,2.2vw,34px)/1.2 var(--serif);color:var(--gold2)}
+.brokerbar{position:absolute;z-index:6;top:22px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font:600 13px var(--sans);letter-spacing:.32em}
+.logo svg{width:30px;height:30px;stroke:var(--gold)}
+.broker{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:60px;background:rgba(9,18,31,.62);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:70%}
+.av{width:56px;height:56px;border-radius:50%;flex:none;background:var(--navy2) center/cover;border:2px solid var(--gold);display:grid;place-items:center;font:600 20px var(--serif);color:var(--gold2);overflow:hidden}
+.broker b{display:block;font:600 14px/1.2 var(--sans)}
+.broker small{display:block;color:var(--mut);font-size:11.5px;line-height:1.3}
+.broker a{color:var(--gold2);font-weight:600;font-size:13px}
+.broker .bi{min-width:0}
+
+/* calendar panel */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.year{font:600 clamp(34px,3.6vw,54px)/1 var(--serif);background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.year small{display:block;font:500 10.5px var(--sans);letter-spacing:.28em;color:var(--mut);-webkit-text-fill-color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:500 13px var(--sans);transition:.25s}
+.btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.btn.pri{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+.btn.pri:hover{background:var(--gold2)}
+.wk,.grid{display:grid;grid-template-columns:34px repeat(7,minmax(0,1fr));gap:5px}
+.wk{margin-bottom:5px;font:500 11px var(--sans);letter-spacing:.14em;color:var(--mut);text-align:center;text-transform:uppercase}
+.wk span:nth-child(7),.wk span:nth-child(8){color:var(--gold)}
+.grid{flex:1;min-height:0;grid-template-rows:repeat(6,1fr);perspective:1000px}
+.wn{display:grid;place-items:center;font:500 11px var(--sans);color:#5d7088}
+.d{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;padding:5px 7px;min-height:38px;text-align:left;border-radius:10px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.035);transform-origin:50% 0;backface-visibility:hidden;font:600 clamp(15px,1.75vw,24px)/1 var(--serif);transition:background .2s,transform .2s}
+.d:hover{background:rgba(201,161,91,.18);transform:translateY(-2px)}
+.d.f{animation:flip .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*22ms)}
+@keyframes flip{0%{transform:rotateX(-100deg);opacity:0}60%{opacity:1}100%{transform:rotateX(0)}}
+.d.we{color:var(--gold2)}
+.d.o{opacity:.26}
+.d.h{background:linear-gradient(145deg,var(--gold),#a47a35);color:var(--navy);border-color:var(--gold2)}
+.d.s::after{content:"";position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+.d.h.s::after{background:var(--navy)}
+.d.t{box-shadow:0 0 0 2px var(--gold2),0 0 24px rgba(242,220,163,.55);animation-name:flip,pulse;animation-duration:.7s,2.4s;animation-iteration-count:1,infinite;animation-delay:calc(var(--i)*22ms),1s}
+@keyframes pulse{50%{box-shadow:0 0 0 2px var(--gold2),0 0 4px rgba(242,220,163,.2)}}
+.d em{display:none;font:500 9.5px/1.15 var(--sans);font-style:normal;letter-spacing:.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:1280px){.d em{display:block}}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.card{padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.035);min-height:0}
+.card h3{font:600 10.5px var(--sans);letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.card p,.card li{font-size:12.5px;line-height:1.45;color:#d7deea}
+.card ul{list-style:none;columns:2;column-gap:16px}.card li{break-inside:avoid}
+.card li b{color:var(--gold2);font-weight:600;margin-right:6px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.foot a{display:inline-flex;align-items:center;gap:6px;min-height:30px}
+.foot a:hover{color:var(--gold2)}
+.slog{font:italic 500 17px var(--serif);color:var(--gold2);width:100%}
+
+/* nav */
+.chips{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:1 0 auto;min-width:48px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid transparent;font:500 12px var(--sans);letter-spacing:.1em;color:var(--mut);transition:.25s}
+.chip:hover{color:var(--ivory);border-color:var(--line)}
+.chip.on{background:var(--gold);color:var(--navy);font-weight:600}
+.arr{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:.25s}
+.arr:hover{background:var(--gold);color:var(--navy)}
+.arr.on{background:var(--gold2);color:var(--navy)}
+
+/* cover */
+#cover{position:fixed;inset:0;z-index:90;background:var(--navy);display:grid;place-items:center;text-align:center;overflow:hidden}
+.cvbg{position:absolute;inset:0}
+.cvbg i{position:absolute;inset:0;background:var(--navy2) center/cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s,transform 7s linear}
+.cvbg i.on{opacity:1;transform:scale(1.2)}
+.cvshade{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 50%,rgba(9,18,31,.35),rgba(9,18,31,.9))}
+.cvin{position:relative;padding:24px;max-width:900px}
+.eyebrow{font:500 12px var(--sans);letter-spacing:.42em;color:var(--gold2);margin-bottom:6px}
+#cover h1{font:700 clamp(110px,26vw,320px)/.85 var(--serif);display:flex;justify-content:center;background:linear-gradient(100deg,#9a7330 10%,var(--gold2) 40%,#fff3cf 50%,var(--gold) 62%,#9a7330 92%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 10px 40px rgba(0,0,0,.6))}
+@keyframes shine{to{background-position:-220% 0}}
+.cvh{font:600 clamp(24px,4vw,46px)/1.1 var(--serif);margin:10px 0 4px}
+.cvs{font:italic 500 clamp(17px,2.2vw,26px) var(--serif);color:var(--gold2);margin-bottom:26px}
+#enter{min-height:52px;padding:0 34px;border-radius:40px;background:var(--gold);color:var(--navy);font:600 14px var(--sans);letter-spacing:.18em;text-transform:uppercase;box-shadow:0 0 0 0 rgba(201,161,91,.6);animation:ring 2.2s infinite}
+#enter:hover{background:var(--gold2)}
+@keyframes ring{70%{box-shadow:0 0 0 22px rgba(201,161,91,0)}}
+.cdoor{position:fixed;inset:0;z-index:100;pointer-events:none;transition:transform 1.3s cubic-bezier(.75,0,.2,1)}
+.cdoor.cl{clip-path:inset(0 50% 0 0);transform-origin:0 50%}
+.cdoor.cr{clip-path:inset(0 0 0 50%);transform-origin:100% 50%}
+.cdoor.go.cl{transform:perspective(1600px) translateX(-50%) rotateY(72deg)}
+.cdoor.go.cr{transform:perspective(1600px) translateX(50%) rotateY(-72deg)}
+
+/* dialogs */
+dialog{margin:auto;width:min(94vw,640px);max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:22px;background:var(--navy2);color:var(--ivory);padding:24px}
+dialog::backdrop{background:rgba(3,8,15,.78);backdrop-filter:blur(4px)}
+dialog h2{font:600 32px/1.1 var(--serif);margin-bottom:4px}
+dialog .sub{color:var(--mut);font-size:13px;margin-bottom:16px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.x:hover{background:rgba(255,255,255,.08)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:56px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:left;width:100%;transition:.2s}
+.opt:hover{background:rgba(201,161,91,.16);border-color:var(--gold)}
+.opt svg{width:22px;height:22px;color:var(--gold)}
+.opt b{display:block;font-weight:600;font-size:14px}
+.opt small{color:var(--mut);font-size:12px}
+.prog{margin-top:14px;font-size:13px;color:var(--gold2);min-height:20px}
+.shares{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tm{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
+.tm .av{width:64px;height:64px}
+.tm b{font-size:14px;display:block;line-height:1.25}
+.tm small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.tm a{color:var(--gold2);font-size:13px;font-weight:600}
+#toast{position:fixed;z-index:200;left:50%;bottom:90px;transform:translate(-50%,30px);max-width:min(92vw,520px);padding:12px 18px;border-radius:14px;background:var(--gold2);color:var(--navy);font:500 13.5px/1.4 var(--sans);opacity:0;pointer-events:none;transition:.35s;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- mobile ---------- */
+@media(max-width:899px){
+ .app{display:block;height:auto;min-height:0;padding-bottom:70px}
+ #photo{height:56svh;min-height:340px}
+ #cal{padding:16px 14px 18px}
+ nav#months{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+ #mname{font-size:clamp(48px,17vw,96px)}
+ .mhead{left:18px;right:18px;bottom:20px}
+ .brokerbar{top:14px;left:12px;right:12px}
+ .logo span{display:none}
+ .broker{padding:6px 12px 6px 6px;max-width:100%}
+ .av{width:46px;height:46px;font-size:17px}
+ .broker small{display:none}
+ .grid{grid-template-rows:repeat(6,minmax(54px,auto))}
+ .wk,.grid{grid-template-columns:24px repeat(7,minmax(0,1fr));gap:4px}
+ .info{grid-template-columns:1fr}
+ .d{padding:4px 6px;font-size:19px}
+ .btn span{display:none}
+ .btn{padding:0 14px}
+ .card ul{columns:1}
+ #toast{bottom:84px}
+}
+@media(max-width:899px) and (max-height:520px){#photo{height:auto;min-height:100svh}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<div id="cover" role="dialog" aria-label="Календар 2027">
+ <div class="cvbg"><i></i><i></i><i></i><i></i></div><div class="cvshade"></div>
+ <div class="cvin">
+  <p class="eyebrow">HOMETED · НЕДВИЖИМИ ИМОТИ</p>
+  <h1 aria-label="2027"><span>20</span><span>27</span></h1>
+  <p class="cvh">Календар на новата година</p>
+  <p class="cvs">Ние не продаваме имоти. Ние създаваме домове!</p>
+  <button id="enter" type="button">Отвори вратата</button>
+ </div>
+</div>
+
+<div class="app">
+ <section id="photo" aria-live="polite">
+  <div class="layer" id="base"></div>
+  <div class="door l" id="dL"></div><div class="door r" id="dR"></div><div class="seam" id="seam"></div>
+  <div class="shade"></div>
+  <div class="brokerbar">
+   <div class="logo"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg><span>HOMETED</span></div>
+   <div class="broker"><div class="av" id="bAv"></div><div class="bi"><b id="bName"></b><small id="bRole"></small><a id="bTel" href="#"></a></div></div>
+  </div>
+  <div class="mhead"><div class="mnum" id="mnum"></div><h2 id="mname"></h2><p id="mtag"></p></div>
+ </section>
+
+ <section id="cal">
+  <div class="top">
+   <div class="year">2027<small>КАЛЕНДАР · HOMETED</small></div>
+   <div class="acts">
+    <button class="btn" id="bTeam" type="button"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3.2-6 6.5-6s5.9 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2 .7 3.2 2.5 3.5 5.6"/></svg><span>Екипът</span></button>
+    <button class="btn" id="bShare" type="button"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Сподели</span></button>
+    <button class="btn pri" id="bDown" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg><span>Свали</span></button>
+   </div>
+  </div>
+  <div class="wk"><span>Сед</span><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="info">
+   <div class="card"><h3>Празници и дати</h3><ul id="hol"></ul></div>
+   <div class="card"><h3>Съвет от екипа</h3><p id="tip"></p></div>
+  </div>
+  <div class="foot">
+   <a href="tel:+359896166717"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+359 89 6166 717</a>
+   <a href="mailto:hometedoffice@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hometedoffice@gmail.com</a>
+   <a href="https://home-ted.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>home-ted.com</a>
+   <p class="slog">Продажби · Наеми · Ипотечно консултиране · Ремонти и дизайн с Ted Build</p>
+  </div>
+ </section>
+
+ <nav id="months" aria-label="Месеци">
+  <button class="arr" id="prev" type="button" aria-label="Предишен месец"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+  <div class="chips" id="chips"></div>
+  <button class="arr" id="auto" type="button" aria-label="Автоматично превключване" title="Автоматично"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+  <button class="arr" id="next" type="button" aria-label="Следващ месец"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+ </nav>
+</div>
+
+<dialog id="dDown"><button class="x" type="button" data-close aria-label="Затвори"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <h2>Свали календара</h2><p class="sub">Формат A4, готов за печат или за телефона. Безплатно.</p>
+ <div class="opts">
+  <button class="opt" data-dl="pdf" type="button"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg><span><b>PDF – целият календар</b><small>Корица, 12 месеца и екипът – 14 страници</small></span></button>
+  <button class="opt" data-dl="jpg1" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><span><b>JPG – текущият месец</b><small id="dlOne">Само страницата, която гледате</small></span></button>
+  <button class="opt" data-dl="zip" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM9 7V4h6v3M12 11v5"/></svg><span><b>JPG – всички страници (ZIP)</b><small>14 снимки в един архив</small></span></button>
+ </div><p class="prog" id="prog"></p>
+</dialog>
+
+<dialog id="dShare"><button class="x" type="button" data-close aria-label="Затвори"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <h2>Сподели календара</h2><p class="sub">Връзката се отваря директно на месеца, който гледате, със снимка в социалните мрежи.</p>
+ <div class="opts">
+  <button class="opt" id="shNative" type="button"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span><b>Сподели със снимка</b><small>Страницата на месеца като JPG – през менюто на телефона</small></span></button>
+ </div>
+ <div class="shares" style="margin-top:10px">
+  <a class="btn" id="shFb" target="_blank" rel="noopener">Facebook</a>
+  <a class="btn" id="shVb">Viber</a>
+  <a class="btn" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" id="shTg" target="_blank" rel="noopener">Telegram</a>
+  <a class="btn" id="shLi" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn" id="shX" target="_blank" rel="noopener">X</a>
+  <button class="btn" id="shCopy" type="button" style="grid-column:1/3;justify-content:center">Копирай връзката</button>
+ </div>
+</dialog>
+
+<dialog id="dTeam"><button class="x" type="button" data-close aria-label="Затвори"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <h2>Екипът на HomeTED</h2><p class="sub">Всеки месец – друг брокер. Обадете се директно.</p><div class="team" id="team"></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{
+'use strict';
+const YEAR=2027, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- снимки: първо локален файл (flat папка), после сайта на агенцията ---------- */
+const BASE='https://home-ted.com/', U=p=>BASE+'uploads/project_images/'+p, T=t=>BASE+'image.php?token='+t;
+const IMG={
+// IMG-START
+h1:['ted-h1.jpg',U('img_68c17028c8d521.58161179.jpg')],
+h2:['ted-h2.jpg',U('img_68c17028ca6106.22082156.jpg')],
+h3:['ted-h3.jpg',U('img_693aee01e729f9.01533432.jpg')],
+h4:['ted-h4.jpg',U('img_68c1700d9ba522.40649040.jpg')],
+sec:['ted-sec.jpg',U('img_68c1700d9b05c6.91856164.jpg')],
+s1:['ted-s1.jpg',T('eyJpZCI6ImQ4N2UwZWRhLTgxNGQtNGQ3Ni04MzAzLWI1MTYwMGExMTlmNSIsImltZyI6ImY1OTU0Yzc1LTQxZjMtNGZjNC1hMGVjLWI1MTYwMGExMzY4MS5qcGciLCJhZ2VuY3kiOiJmYzUwODc5NS0yNjY0LTQxNGUtOWJhZC0zYTc5NDM5OTFkOTgifQ%3D%3D')],
+s2:['ted-s2.jpg',T('eyJpZCI6IjcyMTUzOTQ1LWQyMmQtNDMzZi05NTZhLWI1MTYwMDk3YzNjMiIsImltZyI6Ijc3ODA4NGQyLWIwOGItNGQ4OS1iNTY2LWI1MTYwMDk3YzUwMS5qcGciLCJhZ2VuY3kiOiJmYzUwODc5NS0yNjY0LTQxNGUtOWJhZC0zYTc5NDM5OTFkOTgifQ%3D%3D')],
+s3:['ted-s3.jpg',T('eyJpZCI6IjA5N2ZhMmQ3LWU4N2MtNDcwNS04MDFiLWI1MTQwMGZmMTA3MCIsImltZyI6ImVlYTJmYjViLWM4NWUtNGRmNi1iNGFhLWI1MTQwMGZmMTE3Yi5qcGciLCJhZ2VuY3kiOiJmYzUwODc5NS0yNjY0LTQxNGUtOWJhZC0zYTc5NDM5OTFkOTgifQ%3D%3D')],
+s4:['ted-s4.jpg',T('eyJpZCI6ImIzYmNkN2E4LWE5Y2QtNDg5Ny1iNTk2LWI1MTQwMDg1MzU0MSIsImltZyI6IjAxNjFmMmM0LTI5MTctNGFhZC04OWU2LWI1MTQwMDg1MzY3Yi5qcGciLCJhZ2VuY3kiOiJmYzUwODc5NS0yNjY0LTQxNGUtOWJhZC0zYTc5NDM5OTFkOTgifQ%3D%3D')],
+s5:['ted-s5.jpg',T('eyJpZCI6IjcyMDc5ZGY3LWUwYjktNGQyMC1hZjA2LWI1MGYwMDhhZWU3YSIsImltZyI6IjdmMzIzMTA1LTcxZjQtNDU3ZC05NWI0LWI1MGYwMDhhZWZkNS5qcGciLCJhZ2VuY3kiOiJmYzUwODc5NS0yNjY0LTQxNGUtOWJhZC0zYTc5NDM5OTFkOTgifQ%3D%3D')],
+s6:['ted-s6.jpg',T('eyJpZCI6IjI0NTA2ODY3LTQ1MGUtNGQ1YS04NzBjLWI1MGIwMDgyZjRhMCIsImltZyI6IjA0ZTU0M2YzLTk5MTctNGQ2Yi04OTJiLWI1MGIwMDgyZjVlNC5qcGciLCJhZ2VuY3kiOiJmYzUwODc5NS0yNjY0LTQxNGUtOWJhZC0zYTc5NDM5OTFkOTgifQ%3D%3D')],
+s7:['ted-s7.jpg',T('eyJpZCI6ImFiNjcxZTAyLWU3NDQtNDQ1Ny04YWQ5LWI1MDgwMTE3OTYwNyIsImltZyI6ImJlMDM0ODBiLWRiYTAtNDkyZS1iZjVhLWI1MGEwMDg4MzUyNC5qcGciLCJhZ2VuY3kiOiJmYzUwODc5NS0yNjY0LTQxNGUtOWJhZC0zYTc5NDM5OTFkOTgifQ%3D%3D')],
+s8:['ted-s8.jpg',T('eyJpZCI6Ijg2NzQ1MjRlLWE3NTMtNDdhMC1hNWExLWI1MDEwMTJkN2U2OSIsImltZyI6ImYyZGNiMTBhLTllZGYtNDQxYy1hMjZiLWI1MDEwMTJkN2ZhMy5qcGciLCJhZ2VuY3kiOiJmYzUwODc5NS0yNjY0LTQxNGUtOWJhZC0zYTc5NDM5OTFkOTgifQ%3D%3D')],
+s9:['ted-s9.jpg',T('eyJpZCI6IjI4YWQ4MDI0LTQ1NDctNDI3Yi05MjE5LWI1MDEwMGJkOGQ5ZSIsImltZyI6IjFmNTgyNzcyLTllMGMtNDM5NS1hNzk1LWI1MDEwMGJkOTAxNy5qcGciLCJhZ2VuY3kiOiJmYzUwODc5NS0yNjY0LTQxNGUtOWJhZC0zYTc5NDM5OTFkOTgifQ%3D%3D')],
+b_kuz:['ted-kristiyan.jpg',null],
+b_re:['ted-reneta.jpg',U('img_699db9666fd2d9.83182921.jpg')],
+b_da:['ted-darina.jpg',U('img_6a8a0cef914627.20198473.jpg')],
+b_dm:['ted-daniel.jpg',U('img_693abc44e23c73.15001464.jpg')],
+b_ev:['ted-evgeni.jpg',U('img_693abc44e249b9.23343661.jpg')],
+b_ni:['ted-nikol.jpg',U('img_6a8a0808060015.19352264.jpg')],
+b_vi:['ted-viktor.jpg',U('img_6a8a0b7fde66d9.17622225.jpg')],
+b_kr:['ted-kristina.jpg',U('img_6a8abb63949d63.54593994.jpg')],
+b_ve:['ted-veronika.jpg',U('img_699a0769acb3a0.48236795.jpg')]
+// IMG-END
+};
+const probe=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(null);i.src=u});
+const dispC={};
+const disp=k=>k?(dispC[k]||(dispC[k]=probe(IMG[k][0]).then(r=>r||(IMG[k][1]?probe(IMG[k][1]):null)))):Promise.resolve(null);
+const exC={};
+const tryEx=(u,cors)=>new Promise(r=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+const loadEx=k=>k?(exC[k]||(exC[k]=tryEx(IMG[k][0],false).then(r=>r||(IMG[k][1]?tryEx(IMG[k][1],true):null)))):Promise.resolve(null);
+
+/* ---------- данни ---------- */
+const MON=['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември'];
+const MG=['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
+const WD=['Понеделник','Вторник','Сряда','Четвъртък','Петък','Събота','Неделя'];
+const WDS=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
+const BR=[
+{n:'Кристиян Узунски',r:'Основател и управител',p:'+359 89 6166 717',l:'',k:'b_kuz'},
+{n:'Ренета Кръстева',r:'Старши брокер',p:'+359 89 4431 274',l:'BG · EN',k:'b_re'},
+{n:'Дарина Мандур',r:'Агент луксозни имоти',p:'+359 87 7537 375',l:'BG · EN · DE · RU · AR',k:'b_da'},
+{n:'Даниел Митковски',r:'Агент нови строежи',p:'+359 87 796 0430',l:'BG · EN',k:'b_dm'},
+{n:'Милен Иванов',r:'Експерт къщи и семейни домове',p:'+359 87 724 3340',l:'BG',k:null},
+{n:'Евгени Иванов',r:'Агент недвижими имоти',p:'+359 88 288 8858',l:'BG · EN',k:'b_ev'},
+{n:'Никол Карастоянова',r:'Агент недвижими имоти',p:'+359 88 9679 452',l:'BG · EN',k:'b_ni'},
+{n:'Виктор Велчев',r:'Агент недвижими имоти',p:'+359 88 9999 312',l:'BG',k:'b_vi'},
+{n:'Кристина Димитрова',r:'Младши брокер',p:'+359 89 3913 168',l:'BG · EN',k:'b_kr'},
+{n:'Иван Иванов',r:'Агент недвижими имоти',p:'+359 89 509 6946',l:'BG',k:null},
+{n:'Вероника Илиева',r:'Мениджър офис',p:'+359 87 6533 703',l:'BG · EN',k:'b_ve'},
+{n:'Екипът на HomeTED',r:'Всички сме на ваша страна',p:'+359 89 589 9400',l:'',k:null}
+];
+const M=[
+{t:'Нова година. Нов дом.',img:'h1',b:0,tip:'Започнете годината с ясен план: оценка на имота, цел и бюджет – ние ще ви преведем през всяка стъпка.'},
+{t:'Доверие във всяка сделка',img:'s1',b:1,tip:'Доверието е най-важното в една сделка. Питайте ни за всичко – от документите до последния подпис.'},
+{t:'Престиж и елегантност',img:'s2',b:2,tip:'Пролетната светлина показва имота в най-добрия му вид – чудесно време за огледи и качествени снимки.'},
+{t:'Нови строежи, нови начала',img:'s3',b:3,tip:'Търсите ново строителство? Разгледайте предложенията още в ранен етап и изберете най-добрия етаж и изложение.'},
+{t:'Къщи за цялото семейство',img:'s4',b:4,tip:'Къща с двор, тераса или градина – майското време подсказва какво наистина ви трябва.'},
+{t:'Огледи на слънце',img:'h2',b:5,tip:'Дълги дни и много светлина – огледите вечер след работа са идеални. Уговорете час с нас.'},
+{t:'Без стрес – наем и покупка',img:'s5',b:6,tip:'Лятото е времето да обмислите наем или покупка без бързане. Консултираме ви безплатно.'},
+{t:'Подготви се. Избери. Получи ключа.',img:'s6',b:7,tip:'Подгответе документите си през по-спокойния месец – така есента започва с ключове в ръка.'},
+{t:'Първият ви собствен дом',img:'s7',b:8,tip:'Първи дом? Ипотечното ни консултиране ви помага да направите първата крачка уверено.'},
+{t:'Уют, който се усеща',img:'h3',b:9,tip:'Уютът се усеща от първия миг. Елате на оглед и разберете дали имотът е вашият.'},
+{t:'Документи без грижи',img:'s8',b:10,tip:'Нужен ли е ремонт или дизайн? Ted Build превръща имота в дом по ваш вкус.'},
+{t:'Благодарим ви, че ни се доверихте!',img:'h4',b:11,tip:'Мечтаете за нов дом през 2028? Започнете разговора още сега – екипът е на линия цялата година.'}
+];
+
+/* ---------- празници ---------- */
+function holidays(y){
+ const off={},soft={},add=(o,m,d,n)=>{const k=m+'-'+d;(o[k]=o[k]||[]).push(n)};
+ [[1,1,'Нова година'],[3,3,'Освобождението на България'],[5,1,'Ден на труда'],[5,6,'Гергьовден – Ден на храбростта'],[5,24,'Ден на българската просвета и култура'],[9,6,'Съединението'],[9,22,'Независимостта на България'],[12,24,'Бъдни вечер'],[12,25,'Рождество Христово'],[12,26,'Рождество Христово']].forEach(a=>add(off,...a));
+ // православен Великден (алгоритъм на Меус, юлиански календар + 13 дни)
+ const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),da=(d+e+114)%31+1;
+ const E=new Date(y,mo-1,da+13);
+ [[-2,'Велики петък'],[-1,'Велика събота'],[0,'Великден'],[1,'Великденски понеделник']].forEach(([o,n])=>{const x=new Date(E.getFullYear(),E.getMonth(),E.getDate()+o);add(off,x.getMonth()+1,x.getDate(),n)});
+ [[-8,'Лазаровден'],[-7,'Цветница']].forEach(([o,n])=>{const x=new Date(E.getFullYear(),E.getMonth(),E.getDate()+o);add(soft,x.getMonth()+1,x.getDate(),n)});
+ [[1,6,'Богоявление (Йордановден)'],[1,7,'Ивановден'],[1,18,'Атанасовден'],[2,14,'Св. Валентин и Трифон Зарезан'],[3,1,'Баба Марта'],[3,8,'Международен ден на жената'],[6,1,'Ден на детето'],[6,2,'Ден на Ботев и загиналите за свободата'],[7,20,'Илинден'],[8,15,'Голяма Богородица'],[9,15,'Първи учебен ден'],[10,26,'Димитровден'],[11,1,'Ден на народните будители'],[11,8,'Архангелова задушница'],[12,6,'Никулден'],[12,31,'Новогодишна нощ']].forEach(a=>add(soft,...a));
+ return {off,soft};
+}
+const HOL=holidays(YEAR);
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y0=Date.UTC(t.getUTCFullYear(),0,1);return Math.ceil(((t-y0)/864e5+1)/7)}
+function cells(m){
+ const f=new Date(YEAR,m,1),off=(f.getDay()+6)%7,out=[];
+ for(let r=0;r<6;r++){const mon=new Date(YEAR,m,1-off+r*7);const row={w:isoWeek(mon),d:[]};
+  for(let c=0;c<7;c++){const dt=new Date(YEAR,m,1-off+r*7+c),k=(dt.getMonth()+1)+'-'+dt.getDate();
+   row.d.push({dt,day:dt.getDate(),in:dt.getMonth()===m,we:c>=5,off:HOL.off[k],soft:HOL.soft[k]})}
+  out.push(row)}
+ return out;
+}
+function monthList(m){
+ const l=[];for(let d=1;d<=31;d++){const k=(m+1)+'-'+d;if(HOL.off[k])l.push({d,n:HOL.off[k].join(' / '),o:1});else if(HOL.soft[k])l.push({d,n:HOL.soft[k].join(' / '),o:0})}
+ return l;
+}
+
+/* ---------- UI ---------- */
+let cur=-1,busy=false,curUrl=null,autoT=null;
+const base=$('#base'),dL=$('#dL'),dR=$('#dR'),seam=$('#seam');
+const bg=(el,u,i)=>{el.style.backgroundImage=u?`url("${u}")`:`linear-gradient(135deg,hsl(${200+i*14} 38% 22%),hsl(${230+i*10} 45% 10%))`};
+function scramble(el,text){
+ cancelAnimationFrame(el._r);if(REDUCE){el.textContent=text;return}
+ const ch='АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЮЯ';let f=0;
+ const step=()=>{f++;let o='';for(let i=0;i<text.length;i++)o+=(f>=i*2+8||text[i]===' ')?text[i]:ch[(Math.random()*ch.length)|0];el.textContent=o;if(f<text.length*2+8)el._r=requestAnimationFrame(step);else el.textContent=text};step();
+}
+async function fillAv(el,b){
+ el.style.backgroundImage='';el.textContent=b.n.split(' ').slice(0,2).map(s=>s[0]).join('');
+ if(!b.k)return;const u=await disp(b.k);if(u){el.style.backgroundImage=`url("${u}")`;el.style.backgroundPosition='center 20%';el.textContent=''}
+}
+function setBroker(b){
+ $('#bName').textContent=b.n;$('#bRole').textContent=b.r+(b.l?' · '+b.l:'');
+ const t=$('#bTel');t.textContent=b.p;t.href='tel:'+b.p.replace(/\s/g,'');fillAv($('#bAv'),b);
+}
+function paintCal(m){
+ const g=$('#grid');let h='',n=0;const now=new Date(),tk=now.getFullYear()+'-'+now.getMonth()+'-'+now.getDate();
+ cells(m).forEach(r=>{h+=`<div class="wn">${r.w}</div>`;r.d.forEach(c=>{
+  const cls=['d','f',c.we?'we':'',c.in?'':'o',c.off&&c.in?'h':'',c.soft&&c.in?'s':'',c.dt.getFullYear()+'-'+c.dt.getMonth()+'-'+c.dt.getDate()===tk?'t':''].join(' ');
+  const nm=c.in?(c.off||c.soft||[]).join(' / '):'';
+  h+=`<button type="button" class="${cls}" style="--i:${n++}" data-k="${c.dt.getTime()}" data-w="${r.w}" aria-label="${c.day} ${MG[c.dt.getMonth()]}${nm?' – '+nm:''}">${c.day}${nm?`<em>${nm}</em>`:''}</button>`})});
+ g.innerHTML=h;
+ const l=monthList(m);$('#hol').innerHTML=l.length?l.map(x=>`<li><b>${x.d}</b>${x.o?'':'<span style="color:var(--mut)">· </span>'}${x.n}</li>`).join(''):'<li>Няма празници този месец – идеално време за огледи.</li>';
+ $('#tip').textContent=M[m].tip;
+}
+async function go(to,dir){
+ to=(to+12)%12;if(busy||to===cur)return;
+ const first=cur<0;dir=dir||(to>cur?1:-1);if(cur===0&&to===11&&!dir)dir=-1;busy=true;
+ const url=await disp(M[to].img),old=curUrl;
+ M[to].url=url;
+ if(first||REDUCE){bg(base,url,to);}
+ else{
+  const door=dir>0?old:url;[dL,dR].forEach(d=>{bg(d,door,to);d.classList.add('show');d.style.transition='none'});
+  if(dir>0){bg(base,url,to);[dL,dR].forEach(d=>d.classList.remove('open'))}else{[dL,dR].forEach(d=>d.classList.add('open'))}
+  void dL.offsetWidth;[dL,dR].forEach(d=>d.style.transition='');seam.classList.remove('on');void seam.offsetWidth;seam.classList.add('on');
+  requestAnimationFrame(()=>{if(dir>0)[dL,dR].forEach(d=>d.classList.add('open'));else [dL,dR].forEach(d=>d.classList.remove('open'))});
+  await new Promise(r=>setTimeout(r,1180));
+  if(dir<0)bg(base,url,to);
+  [dL,dR].forEach(d=>{d.classList.remove('show','open')});
+ }
+ curUrl=url;cur=to;
+ scramble($('#mname'),MON[to]);$('#mnum').textContent=String(to+1).padStart(2,'0')+' / 12  ·  '+YEAR;
+ const tg=$('#mtag');tg.style.opacity=0;setTimeout(()=>{tg.textContent=M[to].t;tg.style.transition='opacity .8s';tg.style.opacity=1},420);
+ setBroker(BR[M[to].b]);paintCal(to);
+ $$('.chip').forEach((c,i)=>c.classList.toggle('on',i===to));
+ const ch=$('.chip.on');if(ch&&ch.scrollIntoView)ch.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+ try{history.replaceState(null,'','#m'+(to+1))}catch(e){}
+ $('#dlOne').textContent='Страницата „'+MON[to]+' '+YEAR+'“';
+ busy=false;
+}
+const next=()=>go(cur+1,1),prev=()=>go(cur-1,-1);
+$('#chips').innerHTML=MON.map((n,i)=>`<button type="button" class="chip" data-i="${i}">${n.slice(0,3).toUpperCase()}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)go(+b.dataset.i)});
+$('#next').onclick=next;$('#prev').onclick=prev;
+$('#auto').onclick=e=>{const b=e.currentTarget;if(autoT){clearInterval(autoT);autoT=null;b.classList.remove('on')}else{autoT=setInterval(next,6500);b.classList.add('on');next()}};
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||$('#cover'))return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
+let wl=0;$('#photo').addEventListener('wheel',e=>{if(innerWidth<900)return;const t=Date.now();if(t-wl<1300||Math.abs(e.deltaY)<30)return;wl=t;e.deltaY>0?next():prev()},{passive:true});
+let sx=0,sy=0;[$('#photo'),$('#cal')].forEach(el=>{el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)dx<0?next():prev()},{passive:true})});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3600)}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.d');if(!b)return;const d=new Date(+b.dataset.k),k=(d.getMonth()+1)+'-'+d.getDate(),nm=[...(HOL.off[k]||[]),...(HOL.soft[k]||[])];
+ const doy=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(YEAR,0,1))/864e5)+1;
+ toast(`${WD[(d.getDay()+6)%7]}, ${d.getDate()} ${MG[d.getMonth()]} ${d.getFullYear()}${nm.length?' · '+nm.join(' / '):''} · ден ${doy} · седмица ${b.dataset.w}`)});
+
+/* ---------- екип ---------- */
+$('#team').innerHTML=BR.slice(0,11).map((b,i)=>`<div class="tm"><div class="av" data-i="${i}"></div><div><b>${b.n}</b><small>${b.r}</small>${b.l?`<small>${b.l}</small>`:''}<a href="tel:${b.p.replace(/\s/g,'')}">${b.p}</a></div></div>`).join('');
+$$('#team .av').forEach(a=>fillAv(a,BR[+a.dataset.i]));
+$$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
+$('#bTeam').onclick=()=>$('#dTeam').showModal();
+$('#bDown').onclick=()=>{$('#prog').textContent='';$('#dDown').showModal()};
+
+/* ---------- споделяне ---------- */
+const shareUrl=()=>location.href.split('#')[0].replace(/index\.html$/,'')+'#m'+(cur+1);
+const shareTxt=()=>'Календар 2027 от HomeTED – '+MON[cur]+'. Ние не продаваме имоти. Ние създаваме домове!';
+$('#bShare').onclick=()=>{
+ const u=encodeURIComponent(shareUrl()),t=encodeURIComponent(shareTxt());
+ $('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+ $('#shVb').href='viber://forward?text='+encodeURIComponent(shareTxt()+' '+shareUrl());
+ $('#shWa').href='https://wa.me/?text='+encodeURIComponent(shareTxt()+' '+shareUrl());
+ $('#shTg').href='https://t.me/share/url?url='+u+'&text='+t;
+ $('#shLi').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+ $('#shX').href='https://twitter.com/intent/tweet?url='+u+'&text='+t;
+ $('#dShare').showModal();
+};
+$('#shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareUrl());toast('Връзката е копирана ✓')}catch(e){prompt('Копирайте връзката:',shareUrl())}};
+$('#shNative').onclick=async()=>{
+ const data={title:'Календар 2027 · HomeTED',text:shareTxt(),url:shareUrl()};
+ try{
+  const blob=await pageBlob(cur);const file=new File([blob],'hometed-kalendar-2027-'+String(cur+1).padStart(2,'0')+'.jpg',{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({...data,files:[file]});return}
+  if(navigator.share){await navigator.share(data);return}
+  save(blob,file.name);toast('Снимката е свалена – прикачете я към публикацията си.');
+ }catch(e){if(e&&e.name!=='AbortError')toast('Споделянето не се получи – ползвайте бутоните отдолу.')}
+};
+
+/* ---------- експорт: канава A4 (1240×1754) ---------- */
+const W=1240,H=1754,NAVY='#09121f',GOLD='#c9a15b',GOLD2='#f2dca3';
+let photosOK=true;
+const loadScript=u=>new Promise((res,rej)=>{if(document.querySelector('script[src="'+u+'"]'))return res();const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+function cvr(x,img,px,py,w,h,fy=.5){const r=Math.max(w/img.width,h/img.height),sw=w/r,sh=h/r;x.drawImage(img,(img.width-sw)/2,(img.height-sh)*fy,sw,sh,px,py,w,h)}
+function spaced(x,t,px,py,sp,align){x.save();x.textAlign='left';let w=0;for(const c of t)w+=x.measureText(c).width+sp;w-=sp;let cx=align==='c'?px-w/2:align==='r'?px-w:px;for(const c of t){x.fillText(c,cx,py);cx+=x.measureText(c).width+sp}x.restore()}
+function wrap(x,t,px,py,mw,lh,max){const ws=t.split(' ');let l='',n=0;for(const w of ws){const tt=l?l+' '+w:w;if(x.measureText(tt).width>mw&&l){x.fillText(l,px,py+n*lh);n++;l=w;if(n>=max)return}else l=tt}if(l)x.fillText(l,px,py+n*lh)}
+async function avatarDraw(x,b,cx,cy,r,usePh){
+ x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.closePath();x.fillStyle='#10213a';x.fill();x.clip();
+ const im=usePh&&b.k?await loadEx(b.k):null;
+ if(im)cvr(x,im,cx-r,cy-r,r*2,r*2,.2);else{x.fillStyle=GOLD2;x.font=`600 ${r*.8}px "Cormorant Garamond"`;x.textAlign='center';x.textBaseline='middle';x.fillText(b.n.split(' ').slice(0,2).map(s=>s[0]).join(''),cx,cy+r*.06)}
+ x.restore();x.beginPath();x.arc(cx,cy,r,0,7);x.lineWidth=4;x.strokeStyle=GOLD;x.stroke();
+}
+function footer(x,y){
+ x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.moveTo(70,y);x.lineTo(W-70,y);x.stroke();
+ x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle=GOLD2;x.font='italic 500 30px "Cormorant Garamond"';x.fillText('Ние не продаваме имоти. Ние създаваме домове!',70,y+52);
+ x.textAlign='right';x.fillStyle='#fff';x.font='500 21px Montserrat';x.fillText('+359 89 6166 717  ·  home-ted.com',W-70,y+50);
+}
+async function drawPage(idx,usePh){
+ await Promise.all(['600 100px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','500 20px Montserrat','600 20px Montserrat'].map(f=>document.fonts.load(f,'Аа1')));
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle=NAVY;x.fillRect(0,0,W,H);
+ if(idx===-1){ // корица
+  const im=usePh?await loadEx('h1'):null;
+  if(im)cvr(x,im,0,0,W,H);else{const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1b3358');g.addColorStop(1,'#09121f');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  const g=x.createRadialGradient(W/2,H/2,200,W/2,H/2,1100);g.addColorStop(0,'rgba(9,18,31,.35)');g.addColorStop(1,'rgba(9,18,31,.93)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.textAlign='center';x.fillStyle=GOLD2;x.font='500 28px Montserrat';spaced(x,'HOMETED · НЕДВИЖИМИ ИМОТИ',W/2,380,9,'c');
+  const gg=x.createLinearGradient(200,0,1040,0);gg.addColorStop(0,'#9a7330');gg.addColorStop(.35,GOLD2);gg.addColorStop(.5,'#fff3cf');gg.addColorStop(.7,GOLD);gg.addColorStop(1,'#9a7330');
+  x.fillStyle=gg;x.font='700 560px "Cormorant Garamond"';x.textBaseline='alphabetic';x.fillText('2027',W/2,930);
+  x.fillStyle='#fff';x.font='600 82px "Cormorant Garamond"';x.fillText('Календар на новата година',W/2,1070);
+  x.fillStyle=GOLD2;x.font='italic 500 46px "Cormorant Garamond"';x.fillText('Ние не продаваме имоти. Ние създаваме домове!',W/2,1150);
+  x.fillStyle='#fff';x.font='500 27px Montserrat';x.fillText('+359 89 6166 717  ·  hometedoffice@gmail.com  ·  home-ted.com',W/2,1620);
+  return c;
+ }
+ if(idx===12){ // екип
+  x.fillStyle=GOLD2;x.textAlign='left';x.font='500 24px Montserrat';spaced(x,'HOMETED · 2027',70,110,8,'l');
+  x.fillStyle='#fff';x.font='600 120px "Cormorant Garamond"';x.fillText('Екипът',70,260);
+  x.fillStyle=GOLD2;x.font='italic 500 40px "Cormorant Garamond"';x.fillText('Обадете се директно на брокера си',70,325);
+  for(let i=0;i<11;i++){const b=BR[i],col=i%3,row=(i/3)|0,cx=70+183+col*367,cy=470+row*300;
+   await avatarDraw(x,b,cx,cy,82,usePh);x.textAlign='center';x.textBaseline='alphabetic';
+   x.fillStyle='#fff';x.font='600 25px Montserrat';x.fillText(b.n,cx,cy+125);
+   x.fillStyle='#9fb0c6';x.font='400 19px Montserrat';x.fillText(b.r.length>32?b.r.slice(0,31)+'…':b.r,cx,cy+152);
+   x.fillStyle=GOLD2;x.font='600 21px Montserrat';x.fillText(b.p,cx,cy+180)}
+  footer(x,1664);return c;
+ }
+ const m=idx,PH=900;
+ const im=usePh?await loadEx(M[m].img):null;
+ if(im)cvr(x,im,0,0,W,PH);else{const g=x.createLinearGradient(0,0,W,PH);g.addColorStop(0,`hsl(${200+m*14} 38% 24%)`);g.addColorStop(1,`hsl(${230+m*10} 45% 10%)`);x.fillStyle=g;x.fillRect(0,0,W,PH)}
+ const sg=x.createLinearGradient(0,0,0,PH);sg.addColorStop(0,'rgba(9,18,31,.6)');sg.addColorStop(.4,'rgba(9,18,31,0)');sg.addColorStop(1,'rgba(9,18,31,.97)');x.fillStyle=sg;x.fillRect(0,0,W,PH);
+ x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#fff';x.font='600 30px Montserrat';spaced(x,'HOMETED',70,104,10,'l');
+ x.fillStyle=GOLD2;x.font='500 24px Montserrat';spaced(x,'КАЛЕНДАР 2027',70,142,8,'l');
+ const b=BR[M[m].b];await avatarDraw(x,b,W-135,125,58,usePh);
+ x.textAlign='right';x.textBaseline='alphabetic';x.fillStyle='#fff';x.font='600 27px Montserrat';x.fillText(b.n,W-215,112);
+ x.fillStyle='#c4d0e0';x.font='400 20px Montserrat';x.fillText(b.r,W-215,142);x.fillStyle=GOLD2;x.font='600 22px Montserrat';x.fillText(b.p,W-215,172);
+ x.textAlign='left';x.fillStyle=GOLD2;x.font='500 26px Montserrat';spaced(x,String(m+1).padStart(2,'0')+' / 12',70,PH-250,9,'l');
+ let fs=200;x.font=`600 ${fs}px "Cormorant Garamond"`;while(x.measureText(MON[m]).width>1100)x.font=`600 ${fs-=6}px "Cormorant Garamond"`;
+ x.fillStyle='#fff';x.fillText(MON[m],62,PH-100);
+ x.fillStyle=GOLD2;x.font='italic 500 44px "Cormorant Garamond"';x.fillText(M[m].t,70,PH-42);
+ // решетка
+ const gx=70,gw=1100,wc=60,cw=(gw-wc)/7,gy=995,rh=84;
+ x.textAlign='center';x.font='500 20px Montserrat';
+ ['СЕД',...WDS].forEach((t,i)=>{x.fillStyle=i>=6?GOLD:'#7f93ab';x.fillText(t.toUpperCase(),gx+(i===0?wc/2:wc+(i-.5)*cw),gy-20)});
+ cells(m).forEach((r,ri)=>{const cy=gy+ri*rh+rh/2;
+  x.fillStyle='#5d7088';x.font='500 20px Montserrat';x.fillText(r.w,gx+wc/2,cy+8);
+  r.d.forEach((c,ci)=>{const cx=gx+wc+(ci+.5)*cw;
+   x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=1;x.beginPath();x.moveTo(gx,gy+ri*rh);x.lineTo(gx+gw,gy+ri*rh);x.stroke();
+   if(c.off&&c.in){x.fillStyle=GOLD;x.beginPath();x.arc(cx,cy,33,0,7);x.fill()}
+   x.globalAlpha=c.in?1:.25;x.font='600 44px "Cormorant Garamond"';x.fillStyle=(c.off&&c.in)?NAVY:c.we?GOLD2:'#fff';x.fillText(c.day,cx,cy+14);x.globalAlpha=1;
+   if(c.soft&&c.in&&!c.off){x.fillStyle=GOLD2;x.beginPath();x.arc(cx,cy+30,4,0,7);x.fill()}})});
+ x.strokeStyle='rgba(255,255,255,.07)';x.beginPath();x.moveTo(gx,gy+6*rh);x.lineTo(gx+gw,gy+6*rh);x.stroke();
+ const l=monthList(m);x.textAlign='left';x.fillStyle='#c9d3e2';x.font='400 21px Montserrat';
+ const s=l.length?l.map(i=>(i.o?'':'· ')+i.d+'\u00a0'+MG[m].slice(0,3)+' – '+i.n).join('     '):'Няма празници този месец – идеално време за огледи.';
+ wrap(x,s,70,gy+6*rh+42,1100,30,4);
+ footer(x,1664);return c;
+}
+const toBlobP=c=>new Promise((res,rej)=>{try{c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.9)}catch(e){rej(e)}});
+async function pageBlob(idx){
+ try{const c=await drawPage(idx,photosOK);return await toBlobP(c)}
+ catch(e){if(photosOK){photosOK=false;toast('Снимките не могат да се вградят от тази локация – отворете през GitHub Pages или локален сървър.');return pageBlob(idx)}throw e}
+}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+$$('[data-dl]').forEach(b=>b.onclick=async()=>{
+ const k=b.dataset.dl,p=$('#prog'),pad=n=>String(n).padStart(2,'0');
+ try{
+  if(k==='jpg1'){p.textContent='Подготвям страницата…';save(await pageBlob(cur),`hometed-kalendar-2027-${pad(cur+1)}-${MON[cur].toLowerCase()}.jpg`);p.textContent='Готово ✓'}
+  else{
+   const order=[-1,0,1,2,3,4,5,6,7,8,9,10,11,12];
+   if(k==='pdf'){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+    for(let i=0;i<order.length;i++){p.textContent=`Страница ${i+1} от ${order.length}…`;const bl=await pageBlob(order[i]);const url=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(bl)});if(i)pdf.addPage();pdf.addImage(url,'JPEG',0,0,210,297)}
+    pdf.save('HomeTED-Kalendar-2027.pdf');p.textContent='Готово ✓'}
+   else{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=new window.JSZip();
+    for(let i=0;i<order.length;i++){p.textContent=`Страница ${i+1} от ${order.length}…`;z.file(`HomeTED-2027-${pad(i+1)}.jpg`,await pageBlob(order[i]))}
+    p.textContent='Пакетирам…';save(await z.generateAsync({type:'blob'}),'HomeTED-Kalendar-2027-JPG.zip');p.textContent='Готово ✓'}
+  }
+ }catch(e){console.error(e);p.textContent='Нещо се обърка – опитайте отново.'}
+});
+
+/* ---------- корица ---------- */
+const cover=$('#cover'),cvs=$$('.cvbg i');let cvI=0,cvT;
+['h4','sec','s9','h1'].forEach(async(k,i)=>{const u=await disp(k);if(u)cvs[i].style.backgroundImage=`url("${u}")`});
+cvs[0].classList.add('on');cvT=setInterval(()=>{cvs[cvI].classList.remove('on');cvI=(cvI+1)%4;cvs[cvI].classList.add('on')},3800);
+const hm=/^#m(\d{1,2})$/.exec(location.hash),nowD=new Date();
+const startM=hm&&+hm[1]>=1&&+hm[1]<=12?+hm[1]-1:(nowD.getFullYear()===YEAR?nowD.getMonth():0);
+function openCover(){
+ clearInterval(cvT);go(startM,1);
+ if(REDUCE){cover.remove();return}
+ const L=cover.cloneNode(true),R=cover.cloneNode(true);[L,R].forEach(n=>{n.removeAttribute('id');n.setAttribute('aria-hidden','true');n.classList.add('cdoor')});
+ L.classList.add('cl');R.classList.add('cr');cover.remove();document.body.append(L,R);void L.offsetWidth;
+ requestAnimationFrame(()=>{L.classList.add('go');R.classList.add('go')});setTimeout(()=>{L.remove();R.remove()},1400);
+}
+$('#enter').onclick=openCover;
+if(hm){cover.remove();clearInterval(cvT);go(startM,1)}
+})();
+</script>
+</body>
+</html>
